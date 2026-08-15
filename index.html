@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vision Lab — Hand Tracking &amp; Object Detection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      VISION&nbsp;LAB
+      <span class="brand-sub">/ on-device CV</span>
+    </a>
+    <div class="status-readout mono">
+      <span>RUNS LOCALLY IN-BROWSER</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="hero-eyebrow">select a detection mode</p>
+      <h1>Point a camera at the world.<br>Watch the model <em>see</em> it.</h1>
+      <p class="lede">
+        Two real-time computer vision tools, both running entirely in your browser
+        on Google's MediaPipe models — nothing is uploaded anywhere. Pick a mode
+        below, choose which camera feeds it, and go.
+      </p>
+    </section>
+
+    <section class="modes">
+      <a class="mode-card hud-corners" href="hand-tracking.html">
+        <span class="c2"></span><span class="c3"></span>
+        <div class="mode-index mono">MODE 01 / GESTURE</div>
+        <h2>Hand Tracking</h2>
+        <p>
+          Tracks up to two hands at once with 21 landmarks per hand — every knuckle
+          and fingertip — plus left/right handedness and a live skeleton overlay.
+        </p>
+        <div class="mode-tags">
+          <span>21-POINT LANDMARKS</span>
+          <span>DUAL HAND</span>
+          <span>60 FPS TARGET</span>
+        </div>
+        <div class="mode-cta">
+          OPEN MODULE
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+
+      <a class="mode-card hud-corners" href="object-detection.html">
+        <span class="c2"></span><span class="c3"></span>
+        <div class="mode-index mono">MODE 02 / RECOGNITION</div>
+        <h2>Object Detection</h2>
+        <p>
+          Identifies and boxes 80 everyday object classes in real time, with a
+          confidence score and an adjustable sensitivity threshold per detection.
+        </p>
+        <div class="mode-tags">
+          <span>80 COCO CLASSES</span>
+          <span>LIVE BOUNDING BOXES</span>
+          <span>TUNABLE THRESHOLD</span>
+        </div>
+        <div class="mode-cta">
+          OPEN MODULE
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+    </section>
+
+    <p class="footnote">
+      <strong>On camera sources —</strong> each module lets you pick any camera your
+      browser can see, including your laptop/phone's built-in camera and any camera
+      connected as a webcam (e.g. iPhone Continuity Camera, DroidCam, Iriun, OBS
+      Virtual Camera). Plug in / enable the phone-as-webcam app first, then hit
+      "rescan" in the camera picker.<br><br>
+      <strong>On accuracy —</strong> this uses Google's MediaPipe vision models
+      (full-range hand landmarker, EfficientDet-Lite object detector), which are
+      genuinely strong models — but no vision model, on any device, is literally
+      100% accurate in every lighting condition and angle. Confidence thresholds
+      are exposed in each module so you can tune precision vs. recall yourself.
+    </p>
+  </main>
+
+</body>
+</html>

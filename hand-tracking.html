@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hand Tracking — Vision Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css" />
+<link rel="stylesheet" href="css/tracking.css" />
+</head>
+<body>
+
+  <header class="tool-topbar">
+    <a href="index.html" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      BACK TO MODES
+    </a>
+    <div class="tool-title">MODE 01 <span class="dot">/</span> HAND TRACKING</div>
+    <div style="width:120px" aria-hidden="true"></div>
+  </header>
+
+  <main class="layout">
+
+    <!-- ================= CAMERA STAGE ================= -->
+    <section class="stage hud-corners" id="stage">
+      <span class="c2"></span><span class="c3"></span>
+
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div class="scan-sweep" id="scan-sweep"></div>
+
+      <div class="stage-placeholder" id="placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M8 13V6a2 2 0 1 1 4 0v5M12 11V4a2 2 0 1 1 4 0v7M16 12V7a2 2 0 1 1 4 0v7a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4l-2.7-4.6a1.7 1.7 0 0 1 2.8-2L8 13"/>
+        </svg>
+        <p>Camera is off. Load the model and start tracking to begin.</p>
+        <button class="start-btn" id="start-btn">START TRACKING</button>
+      </div>
+
+      <div class="rec-dot" id="rec-dot">STANDBY</div>
+      <div class="stage-readout mono" id="stage-readout">
+        FPS <span id="fps">—</span> &nbsp;·&nbsp;
+        <span class="muted">HANDS</span> <span id="hand-count">0</span>
+      </div>
+    </section>
+
+    <!-- ================= SIDE PANEL ================= -->
+    <aside class="panel">
+
+      <div class="panel-block">
+        <h3>Camera Source</h3>
+        <div class="field">
+          <label for="camera-select">Input device</label>
+          <select id="camera-select"><option>Loading devices…</option></select>
+        </div>
+        <div class="btn-row">
+          <button class="btn-secondary" id="rescan-btn">RESCAN DEVICES</button>
+          <button class="btn-secondary" id="switch-btn">SWITCH</button>
+        </div>
+        <div class="error-banner" id="error-banner"></div>
+      </div>
+
+      <div class="panel-block">
+        <h3>Tracking Settings</h3>
+        <div class="field">
+          <label for="max-hands">Max hands to track</label>
+          <select id="max-hands">
+            <option value="1">1 hand</option>
+            <option value="2" selected>2 hands</option>
+            <option value="4">4 hands</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Detection confidence — <span class="slider-value" id="conf-val">50%</span></label>
+          <div class="slider-row">
+            <input type="range" id="conf-slider" min="10" max="95" value="50" />
+          </div>
+        </div>
+        <div class="toggle-row">
+          <label for="toggle-skeleton">Draw skeleton overlay</label>
+          <input type="checkbox" id="toggle-skeleton" checked />
+        </div>
+        <div class="toggle-row">
+          <label for="toggle-labels">Show handedness labels</label>
+          <input type="checkbox" id="toggle-labels" checked />
+        </div>
+      </div>
+
+      <div class="panel-block">
+        <h3>Session Stats</h3>
+        <div class="stat-list">
+          <div class="stat-row"><span>Model</span><span>HandLandmarker (full)</span></div>
+          <div class="stat-row"><span>Landmarks / hand</span><span>21</span></div>
+          <div class="stat-row"><span>Inference time</span><span id="inference-ms">— ms</span></div>
+          <div class="stat-row"><span>Resolution</span><span id="res-readout">—</span></div>
+        </div>
+      </div>
+
+      <div class="panel-block">
+        <h3>Detected Hands</h3>
+        <div id="hand-list">
+          <p class="empty-note">No hands detected yet.</p>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <script type="module" src="js/hand-tracking.js"></script>
+</body>
+</html>

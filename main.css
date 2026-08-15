@@ -1,0 +1,334 @@
+/* ===================================================================
+   VISION LAB — shared tokens + landing page
+   Aesthetic: analog radar / HUD targeting system.
+   =================================================================== */
+
+:root {
+  /* --- palette: dark slate-blue base, amber phosphor accent -------- */
+  --bg-0: #060a0e;
+  --bg-1: #0a1119;
+  --bg-2: #101a24;
+  --panel: #0d151e;
+  --line: #1c2c3a;
+  --line-bright: #2f4759;
+
+  --amber: #ffb000;
+  --amber-dim: #b87e00;
+  --amber-glow: rgba(255, 176, 0, 0.35);
+
+  --cyan: #4fd1c5;
+  --cyan-dim: #2f7d76;
+
+  --text-0: #eef3f7;
+  --text-1: #9fb3c2;
+  --text-2: #5c7386;
+
+  --danger: #ff5c5c;
+
+  /* --- type --- */
+  --font-display: "Space Mono", "JetBrains Mono", monospace;
+  --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Space Mono", monospace;
+
+  --radius: 2px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg-0);
+  color: var(--text-0);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* faint scanline / grid texture across the whole app */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.08;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* -------------------------------------------------------------------
+   Top bar
+   ------------------------------------------------------------------- */
+.topbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px clamp(20px, 5vw, 56px);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 10px;
+  height: 10px;
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber-glow);
+  animation: blink 2.4s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.brand-sub {
+  color: var(--text-2);
+  font-size: 11px;
+}
+
+.status-readout {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-2);
+  letter-spacing: 0.04em;
+  display: flex;
+  gap: 18px;
+}
+
+.status-readout span {
+  color: var(--cyan);
+}
+
+/* -------------------------------------------------------------------
+   Landing hero
+   ------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  z-index: 1;
+  padding: clamp(40px, 8vh, 90px) clamp(20px, 5vw, 56px) 20px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.hero-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--amber-dim);
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5.4vw, 58px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+  max-width: 15ch;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--amber);
+}
+
+.hero p.lede {
+  margin-top: 20px;
+  max-width: 56ch;
+  color: var(--text-1);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* -------------------------------------------------------------------
+   Mode select cards
+   ------------------------------------------------------------------- */
+.modes {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 30px clamp(20px, 5vw, 56px) 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+@media (max-width: 760px) {
+  .modes { grid-template-columns: 1fr; }
+}
+
+.mode-card {
+  position: relative;
+  background: linear-gradient(180deg, var(--panel), var(--bg-1));
+  border: 1px solid var(--line);
+  padding: 30px 28px 28px;
+  text-decoration: none;
+  color: var(--text-0);
+  display: block;
+  min-height: 300px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.mode-card:hover,
+.mode-card:focus-visible {
+  border-color: var(--amber-dim);
+  transform: translateY(-2px);
+}
+
+/* HUD corner brackets — the signature motif, reused on camera frames too */
+.hud-corners::before,
+.hud-corners::after,
+.hud-corners .c2,
+.hud-corners .c3 {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--line-bright);
+  opacity: 0.9;
+  transition: border-color 0.25s ease;
+}
+.hud-corners::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+.hud-corners::after   { top: -1px; right: -1px; border-left: none; border-bottom: none; }
+.hud-corners .c2      { bottom: -1px; left: -1px; border-right: none; border-top: none; }
+.hud-corners .c3      { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+.mode-card:hover.hud-corners::before,
+.mode-card:hover.hud-corners::after,
+.mode-card:hover .c2,
+.mode-card:hover .c3 {
+  border-color: var(--amber);
+}
+
+.mode-index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-2);
+  letter-spacing: 0.12em;
+}
+
+.mode-card h2 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  margin: 14px 0 12px;
+}
+
+.mode-card p {
+  color: var(--text-1);
+  font-size: 14.5px;
+  line-height: 1.6;
+  max-width: 42ch;
+}
+
+.mode-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.mode-tags span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--cyan);
+  border: 1px solid var(--cyan-dim);
+  padding: 4px 8px;
+  border-radius: var(--radius);
+}
+
+.mode-cta {
+  margin-top: 26px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--amber);
+  letter-spacing: 0.06em;
+}
+
+.mode-cta svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.25s ease;
+}
+
+.mode-card:hover .mode-cta svg {
+  transform: translateX(4px);
+}
+
+/* -------------------------------------------------------------------
+   Footer note
+   ------------------------------------------------------------------- */
+.footnote {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 56px) 60px;
+  color: var(--text-2);
+  font-size: 12.5px;
+  line-height: 1.7;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+
+.footnote strong {
+  color: var(--text-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark { animation: none; }
+  * { transition: none !important; }
+}

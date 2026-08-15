@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Object Detection — Vision Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css" />
+<link rel="stylesheet" href="css/tracking.css" />
+</head>
+<body>
+
+  <header class="tool-topbar">
+    <a href="index.html" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      BACK TO MODES
+    </a>
+    <div class="tool-title">MODE 02 <span class="dot">/</span> OBJECT DETECTION</div>
+    <div style="width:120px" aria-hidden="true"></div>
+  </header>
+
+  <main class="layout">
+
+    <!-- ================= CAMERA STAGE ================= -->
+    <section class="stage hud-corners" id="stage">
+      <span class="c2"></span><span class="c3"></span>
+
+      <video id="video" playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div class="scan-sweep" id="scan-sweep"></div>
+
+      <div class="stage-placeholder" id="placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8h.01M8 16l3-3 2 2 4-4"/>
+        </svg>
+        <p>Camera is off. Load the model and start scanning to begin.</p>
+        <button class="start-btn" id="start-btn">START DETECTION</button>
+      </div>
+
+      <div class="rec-dot" id="rec-dot">STANDBY</div>
+      <div class="stage-readout mono" id="stage-readout">
+        FPS <span id="fps">—</span> &nbsp;·&nbsp;
+        <span class="muted">OBJECTS</span> <span id="object-count">0</span>
+      </div>
+    </section>
+
+    <!-- ================= SIDE PANEL ================= -->
+    <aside class="panel">
+
+      <div class="panel-block">
+        <h3>Camera Source</h3>
+        <div class="field">
+          <label for="camera-select">Input device</label>
+          <select id="camera-select"><option>Loading devices…</option></select>
+        </div>
+        <div class="btn-row">
+          <button class="btn-secondary" id="rescan-btn">RESCAN DEVICES</button>
+          <button class="btn-secondary" id="switch-btn">SWITCH</button>
+        </div>
+        <div class="error-banner" id="error-banner"></div>
+      </div>
+
+      <div class="panel-block">
+        <h3>Detection Settings</h3>
+        <div class="field">
+          <label for="max-objects">Max objects tracked</label>
+          <select id="max-objects">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Confidence threshold — <span class="slider-value" id="conf-val">45%</span></label>
+          <div class="slider-row">
+            <input type="range" id="conf-slider" min="10" max="90" value="45" />
+          </div>
+        </div>
+        <div class="toggle-row">
+          <label for="toggle-boxes">Draw bounding boxes</label>
+          <input type="checkbox" id="toggle-boxes" checked />
+        </div>
+        <div class="toggle-row">
+          <label for="toggle-labels">Show class + confidence</label>
+          <input type="checkbox" id="toggle-labels" checked />
+        </div>
+      </div>
+
+      <div class="panel-block">
+        <h3>Session Stats</h3>
+        <div class="stat-list">
+          <div class="stat-row"><span>Model</span><span>EfficientDet-Lite2</span></div>
+          <div class="stat-row"><span>Classes</span><span>80 (COCO)</span></div>
+          <div class="stat-row"><span>Inference time</span><span id="inference-ms">— ms</span></div>
+          <div class="stat-row"><span>Resolution</span><span id="res-readout">—</span></div>
+        </div>
+      </div>
+
+      <div class="panel-block">
+        <h3>Detected Objects</h3>
+        <div id="detection-list">
+          <p class="empty-note">Nothing detected yet.</p>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <script type="module" src="js/object-detection.js"></script>
+</body>
+</html>
